@@ -129,6 +129,10 @@
     align-items: center;
     gap: $spacing-lg;
     
+    @include responsive(xs) {
+      gap: $spacing-sm;
+    }
+    
     .notification-icon {
       position: relative;
       @include flex-center;

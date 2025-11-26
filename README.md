@@ -7,11 +7,15 @@ A modern, 3D-animated knowledge management and social media portal built with SP
 - **3D Animations**: Stunning 3D effects and smooth animations throughout
 - **Social Media Integration**: Post, like, comment, and share knowledge
 - **Knowledge Management**: Access articles, resources, and community insights
-- **Responsive Design**: Mobile-first approach with full responsiveness
+- **Fully Responsive**: Perfect display on all devices (320px to 4K)
+- **SPA Mode**: Hides all SharePoint elements for full-screen experience
+- **Touch Optimized**: 44px+ tap targets, gesture support, mobile-first
 - **Secure Authentication**: Member login with secure session management
 - **Real-time Stats**: Track your balance, contributions, and performance
 - **Trending Topics**: Stay updated with what's hot in the community
 - **Interactive Carousels**: 3D carousels showcasing features and content
+- **Safe Area Support**: iPhone X+ notch and home indicator handling
+- **Reduced Motion**: Respects user accessibility preferences
 
 ## 🛠️ Tech Stack
 
@@ -131,12 +135,27 @@ australian-super-portal/
 - Dark: #1A1A2E (Deep Navy)
 - Light: #F8F9FA (Off White)
 
-## 📱 Responsive Breakpoints
+## 📱 Responsive Design
 
-- **Mobile**: < 768px
-- **Tablet**: 768px - 1024px
-- **Desktop**: > 1024px
-- **Large**: > 1440px
+### Breakpoints
+- **Small Mobile**: 320px - 374px
+- **Mobile**: 375px - 767px
+- **Tablet**: 768px - 1023px
+- **Desktop**: 1024px - 1439px
+- **Large Desktop**: 1440px - 1919px
+- **Extra Large**: 1920px+
+
+### SharePoint SPA Mode
+The app automatically **hides all SharePoint elements**:
+- ✅ Suite bar & Office 365 header
+- ✅ Navigation (top & side)
+- ✅ Page title & command bar
+- ✅ Web part chrome
+- ✅ Edit mode UI (in view mode)
+
+**Result**: True Single Page Application experience
+
+See [RESPONSIVE_SPA_GUIDE.md](RESPONSIVE_SPA_GUIDE.md) for complete details.
 
 ## 🔐 Authentication
 

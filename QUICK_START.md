@@ -62,6 +62,8 @@ Open: `https://localhost:4321/temp/workbench.html`
 3. Click to add it
 4. Watch the 3D animations come to life! ✨
 
+**Notice:** All SharePoint elements (suite bar, navigation, ribbons) are automatically hidden for a full-screen SPA experience!
+
 ---
 
 ## Step 5: Explore Features (1 min) 🎮
@@ -172,6 +174,8 @@ Set `enableAnimations: false` in web part properties
 5. **Profile Menu**: Click your avatar
 6. **Notifications**: Click the bell icon
 7. **Sidebar**: Toggle sidebar with hamburger menu
+8. **Responsive**: Resize browser to see mobile/tablet layouts
+9. **SPA Mode**: Notice no SharePoint elements visible!
 
 ---
 

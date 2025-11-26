@@ -1,0 +1,351 @@
+/**
+ * SharePoint Element Hiding & SPA Mode Styles
+ * 
+ * This file hides SharePoint default UI elements to create a 
+ * full-screen Single Page Application experience
+ */
+
+@import './variables.scss';
+
+/* ================================================
+   HIDE SHAREPOINT CHROME ELEMENTS
+   ================================================ */
+
+/* Hide SharePoint Suite Bar (top black bar) */
+#suiteBarDelta,
+#suiteBar,
+.ms-core-brandingText,
+#O365_NavHeader,
+#O365_MainLink_NavMenu,
+#O365_MainLink_Settings,
+#O365_MainLink_Me {
+  display: none !important;
+  visibility: hidden !important;
+  height: 0 !important;
+  overflow: hidden !important;
+}
+
+/* Hide SharePoint Top Navigation */
+#DeltaTopNavigation,
+.ms-dialogHidden,
+#sideNavBox,
+.ms-core-sideNavBox-removeLeftMargin,
+#contentBox {
+  display: none !important;
+}
+
+/* Hide SharePoint Left Navigation */
+#sideNavBox,
+.ms-core-navigation,
+#contentRow {
+  display: none !important;
+}
+
+/* Hide Page Title Area */
+#pageTitle,
+.ms-core-pageTitle,
+#DeltaPlaceHolderPageTitleInTitleArea {
+  display: none !important;
+}
+
+/* Hide Command Bar / Ribbon */
+#s4-ribbonrow,
+.ms-cui-ribbon,
+#RibbonContainer,
+#suiteBarLeft,
+#suiteBarRight {
+  display: none !important;
+  height: 0 !important;
+  min-height: 0 !important;
+}
+
+/* Hide Edit/Design Mode Elements */
+#MSOZoneCell_WebPartWPQ2,
+.ms-webpart-chrome-title,
+.ms-webpartzone-cell,
+.ms-rtestate-field {
+  border: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ================================================
+   FULL SCREEN LAYOUT
+   ================================================ */
+
+/* Make body full screen */
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden !important;
+}
+
+/* Remove SharePoint margins */
+#s4-workspace,
+.ms-core-overlay,
+#s4-bodyContainer {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* Full width content area */
+#contentBox,
+.ms-core-contentBox {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100vw !important;
+  max-width: 100vw !important;
+}
+
+/* Web part container full screen */
+.CanvasZone,
+.CanvasSection {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Remove default web part margins */
+div[data-sp-web-part] {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ================================================
+   WEB PART CONTAINER OVERRIDES
+   ================================================ */
+
+/* Our web part root should be full screen */
+.australianSuperPortalWebPart {
+  width: 100vw !important;
+  max-width: 100vw !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Canvas overrides */
+.Canvas {
+  margin: 0 !important;
+  padding: 0 !important;
+  max-width: 100% !important;
+}
+
+.CanvasComponent {
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ================================================
+   SHAREPOINT MODERN PAGE OVERRIDES
+   ================================================ */
+
+/* Modern page canvas */
+.SPCanvas,
+.SPPageChrome,
+.SPPageChrome-app {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* Modern page header */
+.sp-appBar,
+.od-TopBar,
+.od-SearchBox {
+  display: none !important;
+}
+
+/* Teams integration overrides */
+[class*="teams"] .od-TopBar,
+[class*="teams"] .sp-appBar {
+  display: none !important;
+}
+
+/* ================================================
+   EDIT MODE STYLES
+   ================================================ */
+
+/* Show minimal edit controls when in edit mode */
+body.sp-webpart-edit-mode {
+  .ms-webpart-chrome {
+    border: 1px dashed rgba($primary-color, 0.3) !important;
+  }
+  
+  .ms-webpart-chrome-title {
+    display: block !important;
+    background: rgba($primary-color, 0.05) !important;
+    padding: $spacing-xs !important;
+    font-size: $font-size-xs !important;
+  }
+}
+
+/* ================================================
+   REMOVE SCROLLBARS FROM SHAREPOINT CONTAINERS
+   ================================================ */
+
+#s4-workspace,
+#contentBox,
+.ms-core-contentBox {
+  overflow: visible !important;
+  overflow-x: hidden !important;
+}
+
+/* ================================================
+   TEAMS APP OVERRIDES
+   ================================================ */
+
+/* When app is loaded in Teams */
+.teams,
+[class*="teams-app"] {
+  #suiteBar,
+  .ms-core-brandingText,
+  .od-TopBar {
+    display: none !important;
+  }
+  
+  .australianSuperPortalWebPart {
+    height: 100vh !important;
+    overflow-y: auto !important;
+  }
+}
+
+/* ================================================
+   MOBILE APP OVERRIDES
+   ================================================ */
+
+@media (max-width: 768px) {
+  /* Ensure no horizontal scroll on mobile */
+  body,
+  html,
+  #s4-workspace,
+  .australianSuperPortalWebPart {
+    overflow-x: hidden !important;
+    max-width: 100vw !important;
+  }
+  
+  /* Hide any remaining chrome on mobile */
+  .ms-core-sideNavBox-removeLeftMargin,
+  #sideNavBox {
+    display: none !important;
+    width: 0 !important;
+  }
+}
+
+/* ================================================
+   PREVENT SHAREPOINT STYLES FROM INTERFERING
+   ================================================ */
+
+/* Reset SharePoint font families */
+.australianSuperPortalWebPart * {
+  font-family: $font-family-base !important;
+}
+
+/* Prevent SharePoint CSS from affecting our components */
+.australianSuperPortalWebPart {
+  /* Reset box sizing */
+  * {
+    box-sizing: border-box !important;
+  }
+  
+  /* Prevent SharePoint link styles */
+  a {
+    text-decoration: none !important;
+    
+    &:hover {
+      text-decoration: none !important;
+    }
+  }
+  
+  /* Prevent SharePoint button styles */
+  button {
+    font-family: inherit !important;
+    background: none !important;
+    border: none !important;
+    
+    &:focus {
+      outline: 2px solid $primary-color !important;
+      outline-offset: 2px !important;
+    }
+  }
+}
+
+/* ================================================
+   Z-INDEX MANAGEMENT
+   ================================================ */
+
+/* Ensure our app is above SharePoint elements */
+.australianSuperPortalWebPart {
+  z-index: 1 !important;
+  position: relative !important;
+}
+
+/* Our modals should be above everything */
+.login-modal-backdrop,
+.notification-dropdown,
+.profile-dropdown {
+  z-index: 999999 !important;
+}
+
+/* ================================================
+   PRINT STYLES
+   ================================================ */
+
+@media print {
+  /* Hide SharePoint elements when printing */
+  #suiteBar,
+  #s4-ribbonrow,
+  .ms-core-navigation,
+  .app-header,
+  .app-footer,
+  .app-sidebar {
+    display: none !important;
+  }
+  
+  /* Ensure content prints properly */
+  .australianSuperPortalWebPart {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+/* ================================================
+   ACCESSIBILITY OVERRIDES
+   ================================================ */
+
+/* Ensure skip links work */
+.ms-accessible {
+  position: absolute !important;
+  left: -10000px !important;
+  width: 1px !important;
+  height: 1px !important;
+  overflow: hidden !important;
+  
+  &:focus {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+}
+
+/* ================================================
+   LOADING STATE OVERRIDES
+   ================================================ */
+
+/* Hide SharePoint loading animation */
+#spPageChromeAppDiv[class*="loading"],
+.od-ProgressIndicator {
+  display: none !important;
+}
+
+/* Show our custom loading */
+.australianSuperPortalWebPart-loading {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 100vh !important;
+}

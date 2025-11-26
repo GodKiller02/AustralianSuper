@@ -48,9 +48,39 @@ const AppContent: React.FC<IAppProps> = (props) => {
 };
 
 export const App: React.FC<IAppProps> = (props) => {
+  // Add root class for SharePoint overrides and SPA mode
+  React.useEffect(() => {
+    // Add class to body for SPA mode
+    document.body.classList.add('spa-mode');
+    
+    // Add class to root web part container
+    const rootElement = document.querySelector('[data-automation-id="CanvasControl"]');
+    if (rootElement) {
+      rootElement.classList.add('australianSuperPortalWebPart');
+    }
+    
+    // Set viewport for mobile
+    const viewport = document.querySelector('meta[name="viewport"]');
+    if (viewport) {
+      viewport.setAttribute('content', 'width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes');
+    } else {
+      const meta = document.createElement('meta');
+      meta.name = 'viewport';
+      meta.content = 'width=device-width, initial-scale=1, maximum-scale=5, user-scalable=yes';
+      document.head.appendChild(meta);
+    }
+    
+    // Cleanup on unmount
+    return () => {
+      document.body.classList.remove('spa-mode');
+    };
+  }, []);
+
   return (
     <Provider store={store}>
-      <AppContent {...props} />
+      <div className="australianSuperPortalWebPart">
+        <AppContent {...props} />
+      </div>
     </Provider>
   );
 };

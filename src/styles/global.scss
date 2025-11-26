@@ -1,6 +1,9 @@
 @import './variables.scss';
 @import './mixins.scss';
 @import 'bootstrap/scss/bootstrap';
+@import './sharepoint-overrides.scss';
+@import './responsive.scss';
+@import './mobile-optimizations.scss';
 
 * {
   margin: 0;
