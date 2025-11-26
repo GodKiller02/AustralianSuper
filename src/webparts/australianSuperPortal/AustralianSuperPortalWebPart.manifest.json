@@ -1,0 +1,23 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-web-part-manifest.schema.json",
+  "id": "a1b2c3d4-e5f6-4a5b-8c9d-1e2f3a4b5c6d",
+  "alias": "AustralianSuperPortalWebPart",
+  "componentType": "WebPart",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "supportedHosts": ["SharePointWebPart", "TeamsPersonalApp", "TeamsTab"],
+  "supportsThemeVariants": true,
+  "preconfiguredEntries": [{
+    "groupId": "5c03119e-3074-46fd-976b-c60198311f70",
+    "group": { "default": "Australian Super" },
+    "title": { "default": "Australian Super Portal" },
+    "description": { "default": "Knowledge Management Social Media Portal with 3D Animations" },
+    "officeFabricIconFontName": "CRMServices",
+    "properties": {
+      "description": "Australian Super Portal",
+      "enableAnimations": true,
+      "apiEndpoint": ""
+    }
+  }]
+}

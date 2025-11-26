@@ -1,0 +1,607 @@
+/**
+ * Comprehensive Responsive Design System
+ * Ensures perfect display on all screen sizes
+ */
+
+@import './variables.scss';
+@import './mixins.scss';
+
+/* ================================================
+   RESPONSIVE BREAKPOINTS
+   ================================================ */
+
+/*
+  Mobile:    320px - 767px
+  Tablet:    768px - 1023px
+  Desktop:   1024px - 1439px
+  Large:     1440px - 1919px
+  XL:        1920px+
+*/
+
+/* ================================================
+   BASE RESPONSIVE SETUP
+   ================================================ */
+
+html {
+  /* Prevent horizontal scroll */
+  overflow-x: hidden;
+  width: 100%;
+  
+  /* Better font rendering on mobile */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  overflow-x: hidden;
+  width: 100%;
+  position: relative;
+}
+
+/* ================================================
+   CONTAINER RESPONSIVE WIDTHS
+   ================================================ */
+
+.container-responsive {
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: $spacing-md;
+  padding-right: $spacing-md;
+  
+  @media (min-width: 576px) {
+    max-width: 540px;
+    padding-left: $spacing-lg;
+    padding-right: $spacing-lg;
+  }
+  
+  @media (min-width: 768px) {
+    max-width: 720px;
+  }
+  
+  @media (min-width: 992px) {
+    max-width: 960px;
+  }
+  
+  @media (min-width: 1200px) {
+    max-width: 1140px;
+    padding-left: $spacing-xl;
+    padding-right: $spacing-xl;
+  }
+  
+  @media (min-width: 1440px) {
+    max-width: 1320px;
+  }
+  
+  @media (min-width: 1920px) {
+    max-width: 1600px;
+  }
+}
+
+/* ================================================
+   MOBILE FIRST (320px - 767px)
+   ================================================ */
+
+@media (max-width: 767px) {
+  /* Typography scaling */
+  h1 { font-size: $font-size-3xl; }
+  h2 { font-size: $font-size-2xl; }
+  h3 { font-size: $font-size-xl; }
+  h4 { font-size: $font-size-lg; }
+  h5 { font-size: $font-size-base; }
+  h6 { font-size: $font-size-sm; }
+  
+  /* Header adjustments */
+  .app-header {
+    height: 60px;
+    padding: 0 $spacing-md;
+    
+    .header-center {
+      display: none; /* Hide search on mobile */
+    }
+    
+    .logo-text {
+      display: none;
+    }
+    
+    .user-name {
+      display: none;
+    }
+    
+    .notification-icon,
+    .user-profile {
+      font-size: $font-size-lg;
+    }
+  }
+  
+  /* Sidebar full overlay on mobile */
+  .app-sidebar {
+    width: 280px;
+    position: fixed;
+    left: 0;
+    top: 60px;
+    height: calc(100vh - 60px);
+    z-index: $z-index-fixed;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    
+    &.open {
+      transform: translateX(0);
+    }
+  }
+  
+  /* Main content full width */
+  .main-content {
+    margin-left: 0 !important;
+    padding: $spacing-md;
+    margin-top: 60px;
+  }
+  
+  /* Dashboard grid - single column */
+  .dashboard-layout {
+    grid-template-columns: 1fr !important;
+    grid-template-areas:
+      "center"
+      "left"
+      "right" !important;
+    gap: $spacing-md;
+  }
+  
+  /* Hero section mobile */
+  .hero-section {
+    min-height: 100vh;
+    padding: $spacing-xl $spacing-md;
+    
+    .hero-title {
+      font-size: $font-size-3xl;
+    }
+    
+    .hero-subtitle {
+      font-size: $font-size-base;
+    }
+    
+    .hero-buttons {
+      flex-direction: column;
+      width: 100%;
+      
+      button {
+        width: 100%;
+      }
+    }
+    
+    .hero-stats {
+      flex-direction: column;
+      gap: $spacing-lg;
+      
+      .stat-divider {
+        display: none;
+      }
+    }
+  }
+  
+  /* Post cards mobile */
+  .post-card {
+    padding: $spacing-md;
+    margin-bottom: $spacing-md;
+    
+    .post-images {
+      grid-template-columns: 1fr;
+      
+      img {
+        height: 200px;
+      }
+    }
+  }
+  
+  /* Create post mobile */
+  .create-post {
+    padding: $spacing-md;
+    
+    .post-tools {
+      overflow-x: auto;
+      
+      .tool-button span {
+        display: none;
+      }
+    }
+  }
+  
+  /* Carousel mobile */
+  .features-carousel {
+    .swiper-slide {
+      width: 280px;
+    }
+  }
+  
+  /* Modals mobile */
+  .login-modal {
+    width: 95%;
+    max-width: 350px;
+    padding: $spacing-xl;
+  }
+  
+  /* Footer mobile */
+  .app-footer {
+    .footer-content {
+      grid-template-columns: 1fr;
+      text-align: center;
+      
+      .social-icons {
+        justify-content: center;
+      }
+    }
+  }
+  
+  /* Tables responsive */
+  table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+  
+  /* Touch-friendly tap targets */
+  button,
+  a,
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* ================================================
+   SMALL MOBILE (320px - 374px)
+   ================================================ */
+
+@media (max-width: 374px) {
+  html {
+    font-size: 14px;
+  }
+  
+  .hero-title {
+    font-size: $font-size-2xl !important;
+  }
+  
+  .login-modal {
+    width: 100%;
+    margin: $spacing-md;
+  }
+  
+  .feature-card {
+    padding: $spacing-lg;
+  }
+}
+
+/* ================================================
+   TABLET PORTRAIT (768px - 1023px)
+   ================================================ */
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Header tablet */
+  .app-header {
+    height: 65px;
+    
+    .header-center {
+      display: block;
+      flex: 1;
+      max-width: 400px;
+    }
+    
+    .logo-text {
+      display: inline;
+    }
+  }
+  
+  /* Sidebar toggle on tablet */
+  .app-sidebar {
+    width: 240px;
+    
+    .sidebar-item-label {
+      font-size: $font-size-sm;
+    }
+  }
+  
+  .main-content {
+    margin-top: 65px;
+    padding: $spacing-lg;
+    
+    &.with-sidebar.sidebar-open {
+      margin-left: 240px;
+    }
+  }
+  
+  /* Dashboard grid - two column */
+  .dashboard-layout {
+    grid-template-columns: 1fr 2fr !important;
+    grid-template-areas:
+      "left center"
+      "left right" !important;
+    gap: $spacing-lg;
+  }
+  
+  /* Hero section tablet */
+  .hero-section {
+    .hero-title {
+      font-size: 3.5rem;
+    }
+    
+    .hero-buttons {
+      flex-direction: row;
+    }
+    
+    .hero-stats {
+      flex-direction: row;
+      
+      .stat-divider {
+        display: block;
+      }
+    }
+  }
+  
+  /* Carousel tablet */
+  .features-carousel {
+    .swiper-slide {
+      width: 320px;
+    }
+  }
+  
+  /* Post cards tablet */
+  .post-card {
+    .post-images {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+}
+
+/* ================================================
+   TABLET LANDSCAPE & SMALL DESKTOP (1024px - 1439px)
+   ================================================ */
+
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .app-header {
+    height: $header-height;
+  }
+  
+  .app-sidebar {
+    width: $sidebar-width;
+  }
+  
+  .main-content {
+    margin-top: $header-height;
+    padding: $spacing-xl;
+    
+    &.with-sidebar {
+      margin-left: $sidebar-width;
+    }
+  }
+  
+  /* Dashboard full three column */
+  .dashboard-layout {
+    grid-template-columns: 280px 1fr 280px !important;
+    grid-template-areas: "left center right" !important;
+  }
+  
+  .hero-section {
+    .hero-title {
+      font-size: 4rem;
+    }
+  }
+  
+  .features-carousel {
+    .swiper-slide {
+      width: 340px;
+    }
+  }
+}
+
+/* ================================================
+   LARGE DESKTOP (1440px - 1919px)
+   ================================================ */
+
+@media (min-width: 1440px) and (max-width: 1919px) {
+  .dashboard-layout {
+    grid-template-columns: 320px 1fr 320px !important;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
+  
+  .hero-section {
+    .hero-title {
+      font-size: 4.5rem;
+    }
+  }
+  
+  .features-carousel {
+    .swiper-slide {
+      width: 360px;
+      height: 480px;
+    }
+  }
+  
+  .container-responsive {
+    max-width: 1400px;
+  }
+}
+
+/* ================================================
+   EXTRA LARGE (1920px+)
+   ================================================ */
+
+@media (min-width: 1920px) {
+  .dashboard-layout {
+    grid-template-columns: 350px 1fr 350px !important;
+    max-width: 1800px;
+    margin: 0 auto;
+  }
+  
+  .hero-section {
+    .hero-title {
+      font-size: 5rem;
+    }
+    
+    .hero-subtitle {
+      font-size: $font-size-2xl;
+    }
+  }
+  
+  .features-carousel {
+    .swiper-slide {
+      width: 380px;
+      height: 500px;
+    }
+  }
+  
+  .post-card {
+    padding: $spacing-2xl;
+  }
+  
+  .container-responsive {
+    max-width: 1600px;
+  }
+}
+
+/* ================================================
+   LANDSCAPE MOBILE (e.g., iPhone landscape)
+   ================================================ */
+
+@media (max-height: 500px) and (orientation: landscape) {
+  .hero-section {
+    min-height: auto;
+    padding: $spacing-xl $spacing-md;
+  }
+  
+  .login-modal {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+  
+  .app-header {
+    height: 50px;
+  }
+  
+  .main-content {
+    margin-top: 50px;
+  }
+}
+
+/* ================================================
+   HIGH DPI / RETINA DISPLAYS
+   ================================================ */
+
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Optimize images and fonts for retina */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* ================================================
+   REDUCED MOTION PREFERENCE
+   ================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  
+  .floating-shape,
+  .pulse,
+  .floating {
+    animation: none !important;
+  }
+}
+
+/* ================================================
+   DARK MODE SUPPORT (if user prefers dark)
+   ================================================ */
+
+@media (prefers-color-scheme: dark) {
+  .australianSuperPortalWebPart.auto-theme {
+    --background: #{$dark-color};
+    --text: #{$light-color};
+    
+    background: var(--background);
+    color: var(--text);
+  }
+}
+
+/* ================================================
+   PRINT RESPONSIVE
+   ================================================ */
+
+@media print {
+  .app-header,
+  .app-sidebar,
+  .app-footer,
+  .create-post,
+  .floating-shape {
+    display: none !important;
+  }
+  
+  .main-content {
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  
+  .post-card {
+    page-break-inside: avoid;
+    box-shadow: none !important;
+    border: 1px solid #ccc;
+  }
+}
+
+/* ================================================
+   UTILITY CLASSES FOR RESPONSIVE
+   ================================================ */
+
+/* Show/Hide at breakpoints */
+.show-mobile { display: block; }
+.show-tablet { display: none; }
+.show-desktop { display: none; }
+
+@media (min-width: 768px) {
+  .show-mobile { display: none; }
+  .show-tablet { display: block; }
+  .hide-tablet { display: none; }
+}
+
+@media (min-width: 1024px) {
+  .show-tablet { display: none; }
+  .show-desktop { display: block; }
+  .hide-desktop { display: none; }
+}
+
+/* Responsive text alignment */
+.text-center-mobile {
+  @media (max-width: 767px) {
+    text-align: center;
+  }
+}
+
+/* Responsive spacing */
+.spacing-mobile-sm {
+  @media (max-width: 767px) {
+    padding: $spacing-sm;
+  }
+}
+
+.spacing-mobile-md {
+  @media (max-width: 767px) {
+    padding: $spacing-md;
+  }
+}
+
+/* Responsive widths */
+.full-width-mobile {
+  @media (max-width: 767px) {
+    width: 100% !important;
+  }
+}

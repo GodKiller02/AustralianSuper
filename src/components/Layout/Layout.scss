@@ -1,0 +1,47 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.app-layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: $light-color;
+  
+  .layout-body {
+    flex: 1;
+    display: flex;
+    position: relative;
+    margin-top: $header-height;
+  }
+  
+  .main-content {
+    flex: 1;
+    min-height: calc(100vh - #{$header-height} - #{$footer-height});
+    padding: $spacing-xl;
+    transition: all $transition-base;
+    
+    &.with-sidebar {
+      @include responsive(lg) {
+        margin-left: $sidebar-width;
+      }
+    }
+    
+    &.sidebar-open {
+      @include responsive(xs) {
+        margin-left: 0;
+      }
+      
+      @include responsive(lg) {
+        margin-left: $sidebar-width;
+      }
+    }
+    
+    @include responsive(xs) {
+      padding: $spacing-md;
+    }
+    
+    @include responsive(md) {
+      padding: $spacing-xl;
+    }
+  }
+}

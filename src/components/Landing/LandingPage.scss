@@ -1,0 +1,83 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.landing-page {
+  width: 100%;
+  
+  .features-section {
+    padding: $spacing-3xl $spacing-xl;
+    background: $light-color;
+    
+    .section-header {
+      text-align: center;
+      max-width: 800px;
+      margin: 0 auto $spacing-3xl;
+      
+      h2 {
+        font-size: $font-size-3xl;
+        color: $dark-color;
+        margin-bottom: $spacing-lg;
+        
+        @include responsive(md) {
+          font-size: $font-size-4xl;
+        }
+      }
+      
+      p {
+        font-size: $font-size-lg;
+        color: rgba($dark-color, 0.7);
+        line-height: 1.6;
+      }
+    }
+  }
+  
+  .cta-section {
+    padding: $spacing-3xl $spacing-xl;
+    background: $gradient-dark;
+    position: relative;
+    overflow: hidden;
+    
+    &::before {
+      content: '';
+      @include absolute-cover;
+      background: 
+        radial-gradient(circle at 30% 50%, rgba($primary-color, 0.2) 0%, transparent 50%),
+        radial-gradient(circle at 70% 50%, rgba($accent-color, 0.2) 0%, transparent 50%);
+    }
+    
+    .cta-content {
+      position: relative;
+      max-width: 800px;
+      margin: 0 auto;
+      text-align: center;
+      z-index: 1;
+      
+      h2 {
+        font-size: $font-size-3xl;
+        color: white;
+        margin-bottom: $spacing-lg;
+        
+        @include responsive(md) {
+          font-size: $font-size-4xl;
+        }
+      }
+      
+      p {
+        font-size: $font-size-lg;
+        color: rgba(white, 0.9);
+        margin-bottom: $spacing-2xl;
+      }
+      
+      .cta-button {
+        @include button-3d-press;
+        padding: $spacing-lg $spacing-3xl;
+        background: $gradient-secondary;
+        color: $dark-color;
+        font-size: $font-size-xl;
+        font-weight: 700;
+        border-radius: $border-radius-full;
+        box-shadow: $shadow-3d-xl;
+      }
+    }
+  }
+}

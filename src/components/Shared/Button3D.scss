@@ -1,0 +1,115 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.button-3d {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: $spacing-md $spacing-xl;
+  border-radius: $border-radius-md;
+  font-weight: 600;
+  font-size: $font-size-base;
+  transform-style: preserve-3d;
+  transition: all $transition-base;
+  border: none;
+  cursor: pointer;
+  overflow: hidden;
+  
+  .button-3d-content {
+    position: relative;
+    z-index: 2;
+  }
+  
+  .button-3d-shadow {
+    @include absolute-cover;
+    background: currentColor;
+    opacity: 0.2;
+    filter: blur(10px);
+    transform: translateZ(-10px);
+    transition: all $transition-base;
+    z-index: 1;
+  }
+  
+  // Variants
+  &.primary {
+    background: $gradient-primary;
+    color: white;
+    box-shadow: $shadow-3d-md;
+    
+    &:hover:not(:disabled) {
+      box-shadow: $shadow-3d-xl;
+    }
+  }
+  
+  &.secondary {
+    background: $gradient-secondary;
+    color: $dark-color;
+    box-shadow: $shadow-3d-md;
+    
+    &:hover:not(:disabled) {
+      box-shadow: $shadow-3d-xl;
+    }
+  }
+  
+  &.success {
+    background: linear-gradient(135deg, $success-color 0%, lighten($success-color, 10%) 100%);
+    color: white;
+    box-shadow: $shadow-3d-md;
+    
+    &:hover:not(:disabled) {
+      box-shadow: $shadow-3d-xl;
+    }
+  }
+  
+  &.danger {
+    background: linear-gradient(135deg, $danger-color 0%, lighten($danger-color, 10%) 100%);
+    color: white;
+    box-shadow: $shadow-3d-md;
+    
+    &:hover:not(:disabled) {
+      box-shadow: $shadow-3d-xl;
+    }
+  }
+  
+  // Sizes
+  &.small {
+    padding: $spacing-sm $spacing-md;
+    font-size: $font-size-sm;
+  }
+  
+  &.medium {
+    padding: $spacing-md $spacing-xl;
+    font-size: $font-size-base;
+  }
+  
+  &.large {
+    padding: $spacing-lg $spacing-2xl;
+    font-size: $font-size-lg;
+  }
+  
+  &:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none !important;
+  }
+  
+  // Ripple effect
+  &::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+  
+  &:active:not(:disabled)::after {
+    width: 300px;
+    height: 300px;
+  }
+}

@@ -1,0 +1,456 @@
+/**
+ * Mobile-Specific Optimizations
+ * Performance and UX enhancements for mobile devices
+ */
+
+@import './variables.scss';
+
+/* ================================================
+   TOUCH OPTIMIZATIONS
+   ================================================ */
+
+/* Prevent accidental zoom on input focus (iOS) */
+input,
+textarea,
+select {
+  font-size: 16px !important; /* Prevents zoom on iOS */
+}
+
+@media (min-width: 768px) {
+  input,
+  textarea,
+  select {
+    font-size: $font-size-base !important;
+  }
+}
+
+/* Better tap targets for mobile */
+@media (max-width: 767px) {
+  button,
+  a,
+  [role="button"],
+  .clickable {
+    min-height: 44px;
+    min-width: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+}
+
+/* Prevent text selection on touch (for UI elements only) */
+.no-select-mobile {
+  @media (max-width: 767px) {
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+/* ================================================
+   MOBILE GESTURE SUPPORT
+   ================================================ */
+
+/* Allow swipe gestures */
+.swipeable {
+  touch-action: pan-x pan-y;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Horizontal scroll areas */
+.horizontal-scroll-mobile {
+  @media (max-width: 767px) {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scroll-snap-type: x mandatory;
+    
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    
+    > * {
+      scroll-snap-align: start;
+    }
+  }
+}
+
+/* ================================================
+   PERFORMANCE OPTIMIZATIONS
+   ================================================ */
+
+/* Hardware acceleration for animations */
+.accelerated {
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  perspective: 1000px;
+}
+
+/* Reduce animations on mobile for performance */
+@media (max-width: 767px) {
+  .reduce-motion-mobile {
+    animation-duration: 0.3s !important;
+    transition-duration: 0.3s !important;
+  }
+  
+  /* Disable parallax on mobile */
+  .floating-shape,
+  .parallax {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
+/* ================================================
+   MOBILE KEYBOARD HANDLING
+   ================================================ */
+
+/* Adjust viewport when keyboard appears (iOS) */
+@supports (-webkit-touch-callout: none) {
+  .input-focused {
+    padding-bottom: 50vh;
+  }
+}
+
+/* Prevent zoom on input focus */
+@media (max-width: 767px) {
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  input[type="number"],
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* ================================================
+   MOBILE MODAL HANDLING
+   ================================================ */
+
+@media (max-width: 767px) {
+  /* Full screen modals on mobile */
+  .modal-mobile-fullscreen {
+    width: 100vw !important;
+    height: 100vh !important;
+    max-width: 100vw !important;
+    max-height: 100vh !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* Prevent body scroll when modal is open */
+  body.modal-open {
+    overflow: hidden;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/* ================================================
+   MOBILE NAVIGATION
+   ================================================ */
+
+@media (max-width: 767px) {
+  /* Sticky bottom navigation for mobile */
+  .mobile-bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 60px;
+    background: white;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    z-index: 999;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  
+  /* Adjust content for bottom nav */
+  .content-with-bottom-nav {
+    padding-bottom: calc(60px + env(safe-area-inset-bottom));
+  }
+}
+
+/* ================================================
+   MOBILE IMAGE OPTIMIZATION
+   ================================================ */
+
+@media (max-width: 767px) {
+  img {
+    /* Prevent layout shift */
+    max-width: 100%;
+    height: auto;
+    
+    /* Improve rendering */
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* ================================================
+   MOBILE TABLES
+   ================================================ */
+
+@media (max-width: 767px) {
+  /* Make tables scrollable */
+  .table-responsive-mobile {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    
+    table {
+      min-width: 600px;
+    }
+  }
+  
+  /* Card-style tables for mobile */
+  .table-card-mobile {
+    table {
+      border: 0;
+      
+      thead {
+        display: none;
+      }
+      
+      tbody tr {
+        display: block;
+        margin-bottom: $spacing-md;
+        border: 1px solid #ddd;
+        border-radius: $border-radius-md;
+        padding: $spacing-md;
+      }
+      
+      tbody td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: $spacing-sm 0;
+        border: none;
+        
+        &::before {
+          content: attr(data-label);
+          font-weight: 600;
+          margin-right: $spacing-md;
+        }
+      }
+    }
+  }
+}
+
+/* ================================================
+   SAFE AREA INSETS (iPhone X+)
+   ================================================ */
+
+/* Top safe area */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+
+/* Bottom safe area */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* Left safe area */
+.safe-left {
+  padding-left: env(safe-area-inset-left);
+}
+
+/* Right safe area */
+.safe-right {
+  padding-right: env(safe-area-inset-right);
+}
+
+/* All safe areas */
+.safe-all {
+  padding-top: env(safe-area-inset-top);
+  padding-right: env(safe-area-inset-right);
+  padding-bottom: env(safe-area-inset-bottom);
+  padding-left: env(safe-area-inset-left);
+}
+
+/* ================================================
+   MOBILE GRID ADJUSTMENTS
+   ================================================ */
+
+@media (max-width: 767px) {
+  /* Stack grid items */
+  .grid-mobile-stack {
+    display: flex !important;
+    flex-direction: column;
+    gap: $spacing-md;
+  }
+  
+  /* Equal width on mobile */
+  .grid-mobile-equal > * {
+    flex: 1 1 100%;
+  }
+}
+
+/* ================================================
+   MOBILE TYPOGRAPHY
+   ================================================ */
+
+@media (max-width: 767px) {
+  /* Adjust line height for mobile */
+  p,
+  li {
+    line-height: 1.6;
+  }
+  
+  /* Prevent long words from breaking layout */
+  .word-break-mobile {
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    hyphens: auto;
+  }
+}
+
+/* ================================================
+   MOBILE FIXED ELEMENTS
+   ================================================ */
+
+@media (max-width: 767px) {
+  /* Ensure fixed headers don't cover content */
+  .has-fixed-header {
+    padding-top: 60px;
+  }
+  
+  /* Ensure fixed footers don't cover content */
+  .has-fixed-footer {
+    padding-bottom: 60px;
+  }
+}
+
+/* ================================================
+   MOBILE LOADING STATES
+   ================================================ */
+
+@media (max-width: 767px) {
+  /* Smaller loading spinners on mobile */
+  .loading-spinner {
+    width: 30px;
+    height: 30px;
+  }
+  
+  /* Skeleton loaders optimized for mobile */
+  .skeleton-mobile {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.06) 25%,
+      rgba(0, 0, 0, 0.15) 37%,
+      rgba(0, 0, 0, 0.06) 63%
+    );
+    background-size: 400% 100%;
+    animation: skeleton-loading 1.4s ease infinite;
+  }
+  
+  @keyframes skeleton-loading {
+    0% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0 50%;
+    }
+  }
+}
+
+/* ================================================
+   MOBILE PULL-TO-REFRESH INDICATOR
+   ================================================ */
+
+@media (max-width: 767px) {
+  .pull-to-refresh {
+    overscroll-behavior-y: contain;
+  }
+  
+  .pull-to-refresh-indicator {
+    position: absolute;
+    top: -50px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: top 0.3s ease;
+    
+    &.visible {
+      top: 10px;
+    }
+  }
+}
+
+/* ================================================
+   MOBILE VIDEO/IFRAME RESPONSIVE
+   ================================================ */
+
+@media (max-width: 767px) {
+  .video-responsive-mobile {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 aspect ratio */
+    height: 0;
+    overflow: hidden;
+    
+    iframe,
+    video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+    }
+  }
+}
+
+/* ================================================
+   MOBILE CARD STACKING
+   ================================================ */
+
+@media (max-width: 767px) {
+  .card-stack-mobile {
+    margin-bottom: $spacing-md;
+    
+    &:last-child {
+      margin-bottom: 0;
+    }
+  }
+}
+
+/* ================================================
+   ANDROID SPECIFIC
+   ================================================ */
+
+/* Better tap feedback on Android */
+@media (max-width: 767px) {
+  .android-tap-feedback {
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* ================================================
+   IOS SPECIFIC
+   ================================================ */
+
+/* Fix iOS bounce scroll */
+@supports (-webkit-touch-callout: none) {
+  body {
+    overscroll-behavior-y: none;
+  }
+}
+
+/* Better input styling on iOS */
+@supports (-webkit-touch-callout: none) {
+  input,
+  textarea {
+    -webkit-appearance: none;
+    border-radius: 0;
+  }
+}

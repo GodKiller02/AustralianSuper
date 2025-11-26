@@ -1,0 +1,128 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.app-sidebar {
+  position: fixed;
+  top: $header-height;
+  left: 0;
+  width: $sidebar-width;
+  height: calc(100vh - #{$header-height});
+  background: white;
+  box-shadow: $shadow-3d-lg;
+  z-index: $z-index-fixed;
+  
+  @include responsive(xs) {
+    top: 60px;
+    height: calc(100vh - 60px);
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    
+    &.open {
+      transform: translateX(0);
+    }
+  }
+  
+  @include responsive(md) {
+    top: 65px;
+    height: calc(100vh - 65px);
+  }
+  
+  .sidebar-content {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    padding: $spacing-lg 0;
+    overflow-y: auto;
+  }
+  
+  .sidebar-menu {
+    flex: 1;
+  }
+  
+  .sidebar-item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-md $spacing-xl;
+    margin: $spacing-xs $spacing-md;
+    border-radius: $border-radius-lg;
+    cursor: pointer;
+    transition: all $transition-base;
+    position: relative;
+    
+    .sidebar-item-icon {
+      @include flex-center;
+      width: 35px;
+      height: 35px;
+      border-radius: $border-radius-md;
+      background: rgba($primary-color, 0.1);
+      color: $primary-color;
+      font-size: $font-size-lg;
+      transition: all $transition-base;
+    }
+    
+    .sidebar-item-label {
+      flex: 1;
+      font-weight: 500;
+      color: $dark-color;
+      transition: color $transition-fast;
+    }
+    
+    .sidebar-item-badge {
+      @include flex-center;
+      min-width: 22px;
+      height: 22px;
+      padding: 0 $spacing-xs;
+      background: $danger-color;
+      color: white;
+      font-size: $font-size-xs;
+      font-weight: 700;
+      border-radius: $border-radius-full;
+    }
+    
+    &.active {
+      background: $gradient-primary;
+      box-shadow: $shadow-3d-md;
+      
+      .sidebar-item-icon {
+        background: white;
+        box-shadow: $shadow-sm;
+      }
+      
+      .sidebar-item-label {
+        color: white;
+        font-weight: 600;
+      }
+    }
+    
+    &:hover:not(.active) {
+      background: rgba($primary-color, 0.05);
+      
+      .sidebar-item-icon {
+        background: $gradient-primary;
+        color: white;
+        transform: scale(1.1);
+      }
+    }
+  }
+  
+  .sidebar-divider {
+    height: 1px;
+    margin: $spacing-lg $spacing-xl;
+    background: rgba($dark-color, 0.1);
+  }
+  
+  .sidebar-bottom {
+    margin-top: auto;
+  }
+  
+  .sidebar-backdrop {
+    @include absolute-cover;
+    background: black;
+    z-index: -1;
+    
+    @include responsive(lg) {
+      display: none;
+    }
+  }
+}
