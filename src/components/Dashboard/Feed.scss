@@ -1,0 +1,40 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.feed {
+  width: 100%;
+  
+  .feed-loading {
+    @include flex-center;
+    flex-direction: column;
+    padding: $spacing-3xl;
+    
+    .loading-spinner {
+      margin-bottom: $spacing-lg;
+    }
+    
+    p {
+      color: rgba($dark-color, 0.6);
+      font-size: $font-size-lg;
+    }
+  }
+  
+  .posts-container {
+    .no-posts {
+      text-align: center;
+      padding: $spacing-3xl;
+      background: white;
+      border-radius: $border-radius-xl;
+      box-shadow: $shadow-3d-md;
+      
+      h3 {
+        color: $dark-color;
+        margin-bottom: $spacing-md;
+      }
+      
+      p {
+        color: rgba($dark-color, 0.6);
+      }
+    }
+  }
+}

@@ -1,0 +1,180 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.profile-card {
+  background: white;
+  border-radius: $border-radius-xl;
+  padding: $spacing-xl;
+  box-shadow: $shadow-3d-md;
+  text-align: center;
+  transition: all $transition-base;
+  
+  .profile-header {
+    .profile-avatar {
+      @include flex-center;
+      width: 80px;
+      height: 80px;
+      margin: 0 auto $spacing-md;
+      border-radius: 50%;
+      border: 3px solid $primary-color;
+      overflow: hidden;
+      transition: all $transition-base;
+      
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      
+      svg {
+        font-size: 50px;
+        color: $primary-color;
+      }
+    }
+    
+    .profile-name {
+      font-size: $font-size-xl;
+      color: $dark-color;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .profile-role {
+      color: rgba($dark-color, 0.6);
+      font-size: $font-size-sm;
+      margin-bottom: $spacing-xs;
+    }
+    
+    .profile-member {
+      color: $primary-color;
+      font-size: $font-size-xs;
+      font-weight: 600;
+      margin-bottom: $spacing-lg;
+    }
+  }
+  
+  .profile-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-md;
+    padding: $spacing-lg 0;
+    border-top: 1px solid rgba($dark-color, 0.1);
+    border-bottom: 1px solid rgba($dark-color, 0.1);
+    margin-bottom: $spacing-lg;
+    
+    .stat {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      
+      .stat-value {
+        font-size: $font-size-xl;
+        font-weight: 700;
+        color: $dark-color;
+        margin-bottom: $spacing-xs;
+      }
+      
+      .stat-label {
+        font-size: $font-size-xs;
+        color: rgba($dark-color, 0.6);
+      }
+    }
+  }
+  
+  .view-profile-button {
+    @include button-3d-press;
+    width: 100%;
+    padding: $spacing-md;
+    background: $gradient-primary;
+    color: white;
+    font-weight: 600;
+    border-radius: $border-radius-md;
+    box-shadow: $shadow-md;
+  }
+}
+
+.quick-stats-card {
+  background: white;
+  border-radius: $border-radius-xl;
+  padding: $spacing-xl;
+  box-shadow: $shadow-3d-md;
+  
+  h4 {
+    font-size: $font-size-lg;
+    color: $dark-color;
+    margin-bottom: $spacing-lg;
+  }
+  
+  .stat-item {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    padding: $spacing-md;
+    border-radius: $border-radius-lg;
+    margin-bottom: $spacing-md;
+    background: rgba($dark-color, 0.02);
+    transition: all $transition-base;
+    cursor: pointer;
+    
+    .stat-icon {
+      @include flex-center;
+      width: 45px;
+      height: 45px;
+      border-radius: $border-radius-md;
+      font-size: $font-size-xl;
+      flex-shrink: 0;
+    }
+    
+    .stat-content {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      
+      .stat-label {
+        font-size: $font-size-xs;
+        color: rgba($dark-color, 0.6);
+        margin-bottom: $spacing-xs;
+      }
+      
+      .stat-value {
+        font-size: $font-size-lg;
+        font-weight: 700;
+        color: $dark-color;
+        
+        &.positive {
+          color: $success-color;
+        }
+      }
+    }
+    
+    &.balance {
+      .stat-icon {
+        background: rgba($success-color, 0.1);
+      }
+      
+      &:hover {
+        background: rgba($success-color, 0.05);
+      }
+    }
+    
+    &.contributions {
+      .stat-icon {
+        background: rgba($primary-color, 0.1);
+      }
+      
+      &:hover {
+        background: rgba($primary-color, 0.05);
+      }
+    }
+    
+    &.performance {
+      .stat-icon {
+        background: rgba($accent-color, 0.1);
+        color: $accent-color;
+      }
+      
+      &:hover {
+        background: rgba($accent-color, 0.05);
+      }
+    }
+  }
+}

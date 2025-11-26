@@ -1,0 +1,99 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.app-footer {
+  @include glassmorphism;
+  margin-top: $spacing-3xl;
+  padding: $spacing-3xl 0 $spacing-lg;
+  
+  .footer-content {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 $spacing-xl;
+    display: grid;
+    gap: $spacing-xl;
+    
+    @include responsive(xs) {
+      grid-template-columns: 1fr;
+    }
+    
+    @include responsive(md) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    
+    @include responsive(lg) {
+      grid-template-columns: repeat(5, 1fr);
+    }
+  }
+  
+  .footer-section {
+    h4 {
+      font-size: $font-size-lg;
+      color: $dark-color;
+      margin-bottom: $spacing-lg;
+    }
+    
+    ul {
+      list-style: none;
+      padding: 0;
+      
+      li {
+        margin-bottom: $spacing-sm;
+        
+        a {
+          color: rgba($dark-color, 0.7);
+          transition: all $transition-fast;
+          display: inline-block;
+          
+          &:hover {
+            color: $primary-color;
+            transform: translateX(5px);
+          }
+        }
+      }
+    }
+    
+    &.social {
+      .social-icons {
+        display: flex;
+        gap: $spacing-md;
+        
+        a {
+          @include flex-center;
+          width: 40px;
+          height: 40px;
+          border-radius: 50%;
+          background: $gradient-primary;
+          color: white;
+          font-size: $font-size-lg;
+          box-shadow: $shadow-md;
+          transition: all $transition-base;
+          
+          &:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: $shadow-3d-lg;
+          }
+        }
+      }
+    }
+  }
+  
+  .footer-bottom {
+    max-width: 1400px;
+    margin: $spacing-2xl auto 0;
+    padding: $spacing-xl $spacing-xl 0;
+    border-top: 1px solid rgba($dark-color, 0.1);
+    text-align: center;
+    
+    p {
+      margin: $spacing-sm 0;
+      color: rgba($dark-color, 0.6);
+      font-size: $font-size-sm;
+    }
+    
+    .footer-disclaimer {
+      font-size: $font-size-xs;
+      font-style: italic;
+    }
+  }
+}

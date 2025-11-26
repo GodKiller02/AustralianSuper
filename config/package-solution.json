@@ -1,0 +1,38 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "australian-super-portal",
+    "id": "a1b2c3d4-e5f6-4a5b-8c9d-1e2f3a4b5c6d",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "Australian Super",
+      "websiteUrl": "https://australiansuper.com",
+      "privacyUrl": "https://australiansuper.com/privacy",
+      "termsOfUseUrl": "https://australiansuper.com/terms"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "Australian Super Portal with 3D animations"
+      },
+      "longDescription": {
+        "default": "Knowledge Management Social Media Portal for Australian Super members"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "Australian Super Portal",
+        "description": "The feature that activates the portal",
+        "id": "b2c3d4e5-f6a7-5b6c-9d0e-2f3a4b5c6d7e",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/australian-super-portal.sppkg"
+  }
+}

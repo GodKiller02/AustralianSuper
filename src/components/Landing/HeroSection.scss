@@ -1,0 +1,200 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.hero-section {
+  position: relative;
+  min-height: 90vh;
+  @include flex-center;
+  background: $gradient-primary;
+  overflow: hidden;
+  padding: $spacing-3xl $spacing-xl;
+  
+  &::before {
+    content: '';
+    @include absolute-cover;
+    background: 
+      radial-gradient(circle at 20% 50%, rgba($secondary-color, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba($accent-color, 0.2) 0%, transparent 50%);
+    animation: gradientMove 20s ease infinite;
+  }
+  
+  .hero-content {
+    position: relative;
+    max-width: 1000px;
+    text-align: center;
+    z-index: 1;
+    
+    .hero-badge {
+      display: inline-block;
+      padding: $spacing-sm $spacing-xl;
+      background: rgba(white, 0.2);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(white, 0.3);
+      border-radius: $border-radius-full;
+      color: white;
+      font-weight: 600;
+      font-size: $font-size-sm;
+      margin-bottom: $spacing-xl;
+      box-shadow: $shadow-lg;
+    }
+    
+    .hero-title {
+      font-size: $font-size-4xl;
+      color: white;
+      margin-bottom: $spacing-lg;
+      line-height: 1.2;
+      
+      @include responsive(md) {
+        font-size: 4rem;
+      }
+      
+      @include responsive(lg) {
+        font-size: 5rem;
+      }
+      
+      .highlight {
+        display: inline-block;
+        background: linear-gradient(
+          90deg,
+          $accent-color,
+          white,
+          $accent-color,
+          white
+        );
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+    }
+    
+    .hero-subtitle {
+      font-size: $font-size-lg;
+      color: rgba(white, 0.9);
+      margin-bottom: $spacing-2xl;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.6;
+      
+      @include responsive(md) {
+        font-size: $font-size-xl;
+      }
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: $spacing-lg;
+      justify-content: center;
+      margin-bottom: $spacing-3xl;
+      flex-wrap: wrap;
+      
+      .btn-primary, .btn-secondary {
+        @include button-3d-press;
+        padding: $spacing-lg $spacing-2xl;
+        font-size: $font-size-lg;
+        font-weight: 600;
+        border-radius: $border-radius-full;
+        box-shadow: $shadow-3d-lg;
+        transition: all $transition-base;
+      }
+      
+      .btn-primary {
+        background: $accent-color;
+        color: $dark-color;
+        
+        &:hover {
+          background: lighten($accent-color, 5%);
+        }
+      }
+      
+      .btn-secondary {
+        background: rgba(white, 0.2);
+        backdrop-filter: blur(10px);
+        border: 2px solid white;
+        color: white;
+        
+        &:hover {
+          background: white;
+          color: $primary-color;
+        }
+      }
+    }
+    
+    .hero-stats {
+      display: flex;
+      justify-content: center;
+      gap: $spacing-2xl;
+      flex-wrap: wrap;
+      
+      .stat-item {
+        text-align: center;
+        
+        h3 {
+          font-size: $font-size-3xl;
+          color: white;
+          margin-bottom: $spacing-xs;
+          font-weight: 800;
+          
+          @include responsive(md) {
+            font-size: $font-size-4xl;
+          }
+        }
+        
+        p {
+          font-size: $font-size-sm;
+          color: rgba(white, 0.8);
+          margin: 0;
+        }
+      }
+      
+      .stat-divider {
+        width: 1px;
+        height: 60px;
+        background: rgba(white, 0.3);
+        
+        @include responsive(xs) {
+          display: none;
+        }
+        
+        @include responsive(md) {
+          display: block;
+        }
+      }
+    }
+  }
+  
+  .hero-decoration {
+    @include absolute-cover;
+    pointer-events: none;
+    
+    .floating-shape {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(white, 0.1);
+      backdrop-filter: blur(20px);
+      box-shadow: $shadow-xl;
+      
+      &.shape-1 {
+        width: 300px;
+        height: 300px;
+        top: 10%;
+        left: 5%;
+      }
+      
+      &.shape-2 {
+        width: 200px;
+        height: 200px;
+        bottom: 15%;
+        right: 10%;
+      }
+      
+      &.shape-3 {
+        width: 150px;
+        height: 150px;
+        top: 60%;
+        left: 15%;
+      }
+    }
+  }
+}

@@ -1,0 +1,229 @@
+@import './variables.scss';
+
+// 3D Card Effect
+@mixin card-3d {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform $transition-base, box-shadow $transition-base;
+  
+  &:hover {
+    transform: translateY(-10px) rotateX(5deg);
+    box-shadow: $shadow-3d-xl;
+  }
+}
+
+// Glassmorphism Effect
+@mixin glassmorphism {
+  background: $glass-background;
+  backdrop-filter: $glass-backdrop-filter;
+  -webkit-backdrop-filter: $glass-backdrop-filter;
+  border: $glass-border;
+  box-shadow: $shadow-lg;
+}
+
+// Gradient Text
+@mixin gradient-text($gradient) {
+  background: $gradient;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+// Floating Animation
+@mixin floating-animation($duration: 3s) {
+  animation: float $duration ease-in-out infinite;
+  
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-20px);
+    }
+  }
+}
+
+// Pulse Animation
+@mixin pulse-animation($duration: 2s) {
+  animation: pulse $duration ease-in-out infinite;
+  
+  @keyframes pulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+    50% {
+      transform: scale(1.05);
+      opacity: 0.8;
+    }
+  }
+}
+
+// Shimmer Effect
+@mixin shimmer-effect {
+  position: relative;
+  overflow: hidden;
+  
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent
+    );
+    animation: shimmer 2s infinite;
+  }
+  
+  @keyframes shimmer {
+    100% {
+      left: 100%;
+    }
+  }
+}
+
+// 3D Button Press
+@mixin button-3d-press {
+  position: relative;
+  transform: translateZ(0);
+  transition: transform $transition-fast, box-shadow $transition-fast;
+  
+  &::before {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 8px;
+    background: currentColor;
+    opacity: 0.3;
+    border-radius: inherit;
+    filter: blur(4px);
+    transition: all $transition-fast;
+  }
+  
+  &:hover {
+    transform: translateY(-3px) translateZ(10px);
+    
+    &::before {
+      bottom: -12px;
+      opacity: 0.4;
+    }
+  }
+  
+  &:active {
+    transform: translateY(-1px) translateZ(5px);
+    
+    &::before {
+      bottom: -4px;
+      opacity: 0.2;
+    }
+  }
+}
+
+// Responsive
+@mixin responsive($breakpoint) {
+  @if $breakpoint == xs {
+    @media (max-width: #{$breakpoint-sm - 1}) {
+      @content;
+    }
+  } @else if $breakpoint == sm {
+    @media (min-width: $breakpoint-sm) {
+      @content;
+    }
+  } @else if $breakpoint == md {
+    @media (min-width: $breakpoint-md) {
+      @content;
+    }
+  } @else if $breakpoint == lg {
+    @media (min-width: $breakpoint-lg) {
+      @content;
+    }
+  } @else if $breakpoint == xl {
+    @media (min-width: $breakpoint-xl) {
+      @content;
+    }
+  } @else if $breakpoint == xxl {
+    @media (min-width: $breakpoint-xxl) {
+      @content;
+    }
+  }
+}
+
+// Flex Center
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+// Absolute Cover
+@mixin absolute-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+// Truncate Text
+@mixin truncate($lines: 1) {
+  @if $lines == 1 {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  } @else {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+// Parallax Effect
+@mixin parallax-layer($z-index, $scale) {
+  position: relative;
+  transform: translateZ($z-index * 1px) scale($scale);
+  z-index: $z-index;
+}
+
+// Gradient Border
+@mixin gradient-border($gradient, $width: 2px) {
+  position: relative;
+  background: linear-gradient(white, white) padding-box,
+              $gradient border-box;
+  border: $width solid transparent;
+  border-radius: $border-radius-lg;
+}
+
+// Hover Lift
+@mixin hover-lift($distance: 10px) {
+  transition: transform $transition-base, box-shadow $transition-base;
+  
+  &:hover {
+    transform: translateY(-$distance);
+    box-shadow: $shadow-3d-lg;
+  }
+}
+
+// Neon Glow
+@mixin neon-glow($color, $intensity: 1) {
+  box-shadow: 
+    0 0 10px * $intensity rgba($color, 0.5),
+    0 0 20px * $intensity rgba($color, 0.4),
+    0 0 30px * $intensity rgba($color, 0.3),
+    0 0 40px * $intensity rgba($color, 0.2);
+  
+  &:hover {
+    box-shadow: 
+      0 0 15px * $intensity rgba($color, 0.6),
+      0 0 30px * $intensity rgba($color, 0.5),
+      0 0 45px * $intensity rgba($color, 0.4),
+      0 0 60px * $intensity rgba($color, 0.3);
+  }
+}

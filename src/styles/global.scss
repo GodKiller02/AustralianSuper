@@ -1,0 +1,233 @@
+@import './variables.scss';
+@import './mixins.scss';
+@import 'bootstrap/scss/bootstrap';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: $font-family-base;
+  font-size: $font-size-base;
+  line-height: 1.6;
+  color: $dark-color;
+  background: $light-color;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: $font-family-heading;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: $spacing-md;
+}
+
+h1 { font-size: $font-size-4xl; }
+h2 { font-size: $font-size-3xl; }
+h3 { font-size: $font-size-2xl; }
+h4 { font-size: $font-size-xl; }
+h5 { font-size: $font-size-lg; }
+h6 { font-size: $font-size-base; }
+
+a {
+  color: $primary-color;
+  text-decoration: none;
+  transition: color $transition-fast;
+  
+  &:hover {
+    color: $secondary-color;
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+  }
+}
+
+input, textarea, select {
+  font-family: inherit;
+  font-size: inherit;
+  outline: none;
+}
+
+// Scrollbar Styling
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba($dark-color, 0.05);
+  border-radius: $border-radius-full;
+}
+
+::-webkit-scrollbar-thumb {
+  background: $gradient-primary;
+  border-radius: $border-radius-full;
+  
+  &:hover {
+    background: $gradient-secondary;
+  }
+}
+
+// Selection
+::selection {
+  background: rgba($primary-color, 0.2);
+  color: $dark-color;
+}
+
+// Utility Classes
+.container-fluid {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 $spacing-lg;
+}
+
+.text-gradient {
+  @include gradient-text($gradient-primary);
+}
+
+.glass-card {
+  @include glassmorphism;
+  padding: $spacing-xl;
+  border-radius: $border-radius-xl;
+}
+
+.floating {
+  @include floating-animation;
+}
+
+.pulse {
+  @include pulse-animation;
+}
+
+// Loading Spinner
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba($primary-color, 0.2);
+  border-top-color: $primary-color;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+// Fade In Animation
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.6s ease-out;
+}
+
+// Slide In Animations
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(50px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.slide-in-left {
+  animation: slideInLeft 0.6s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.6s ease-out;
+}
+
+// 3D Perspective
+.perspective {
+  perspective: 1000px;
+  perspective-origin: center;
+}
+
+// Gradient Background
+.gradient-background {
+  background: $gradient-primary;
+  position: relative;
+  overflow: hidden;
+  
+  &::before {
+    content: '';
+    @include absolute-cover;
+    background: radial-gradient(circle at 20% 50%, rgba($secondary-color, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba($accent-color, 0.2) 0%, transparent 50%);
+    animation: gradientMove 15s ease infinite;
+  }
+}
+
+@keyframes gradientMove {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.1);
+  }
+}
+
+// Responsive Grid
+.responsive-grid {
+  display: grid;
+  gap: $spacing-lg;
+  
+  @include responsive(xs) {
+    grid-template-columns: 1fr;
+  }
+  
+  @include responsive(md) {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  @include responsive(lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// Card Hover Effect
+.card-hover {
+  @include card-3d;
+  @include hover-lift;
+}

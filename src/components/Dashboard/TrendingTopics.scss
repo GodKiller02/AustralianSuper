@@ -1,0 +1,110 @@
+@import '../../styles/variables.scss';
+@import '../../styles/mixins.scss';
+
+.trending-topics {
+  background: white;
+  border-radius: $border-radius-xl;
+  padding: $spacing-xl;
+  box-shadow: $shadow-3d-md;
+  
+  .trending-header {
+    display: flex;
+    align-items: center;
+    gap: $spacing-md;
+    margin-bottom: $spacing-lg;
+    
+    .fire-icon {
+      font-size: $font-size-2xl;
+      color: $accent-color;
+      animation: fireFlicker 2s ease-in-out infinite;
+    }
+    
+    h4 {
+      font-size: $font-size-lg;
+      color: $dark-color;
+      margin: 0;
+    }
+  }
+  
+  .trending-list {
+    .trending-item {
+      display: flex;
+      align-items: center;
+      gap: $spacing-md;
+      padding: $spacing-md;
+      border-radius: $border-radius-lg;
+      margin-bottom: $spacing-sm;
+      cursor: pointer;
+      transition: all $transition-base;
+      
+      .trending-number {
+        @include flex-center;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: $gradient-primary;
+        color: white;
+        font-weight: 700;
+        font-size: $font-size-sm;
+        flex-shrink: 0;
+      }
+      
+      .trending-content {
+        flex: 1;
+        
+        h5 {
+          font-size: $font-size-base;
+          color: $dark-color;
+          margin: 0 0 $spacing-xs;
+          font-weight: 600;
+        }
+        
+        .trending-posts {
+          font-size: $font-size-xs;
+          color: rgba($dark-color, 0.6);
+        }
+      }
+      
+      .trending-icon {
+        color: $success-color;
+        font-size: $font-size-lg;
+        opacity: 0;
+        transition: opacity $transition-fast;
+      }
+      
+      &:hover {
+        .trending-icon {
+          opacity: 1;
+        }
+      }
+    }
+  }
+  
+  .trending-footer {
+    margin-top: $spacing-lg;
+    padding-top: $spacing-lg;
+    border-top: 1px solid rgba($dark-color, 0.1);
+    text-align: center;
+    
+    a {
+      color: $primary-color;
+      font-weight: 600;
+      font-size: $font-size-sm;
+      
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
+
+@keyframes fireFlicker {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.1) rotate(5deg);
+    opacity: 0.9;
+  }
+}
